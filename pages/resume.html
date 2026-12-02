@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer | Consilium.ai</title>
+    <meta name="description" content="Get AI-powered resume analysis and feedback to improve your job applications.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-family='Arial' font-size='50' text-anchor='middle' fill='white' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="../index.html" class="flex items-center gap-2 cursor-pointer">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-200">C</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Consilium<span class="text-indigo-600">.ai</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="../index.html#features" class="text-slate-600 hover:text-indigo-600 transition font-medium">Features</a>
+                    <a href="chat.html" class="text-slate-600 hover:text-indigo-600 transition font-medium">AI Career Chat</a>
+                    <a href="roadmap.html" class="text-slate-600 hover:text-indigo-600 transition font-medium">Career Roadmap</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-indigo-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 p-4 space-y-2">
+            <a href="../index.html#features" class="block py-3 text-slate-600 hover:text-indigo-600 transition font-medium border-b border-slate-100">Features</a>
+            <a href="chat.html" class="block py-3 text-slate-600 hover:text-indigo-600 transition font-medium border-b border-slate-100">AI Career Chat</a>
+            <a href="roadmap.html" class="block py-3 text-slate-600 hover:text-indigo-600 transition font-medium border-b border-slate-100">Career Roadmap</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-24 pb-8 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 text-purple-600 mb-2">
+                <div class="w-2 h-2 bg-purple-600 rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium uppercase tracking-wider">Resume Analyzer</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Instant Resume Feedback</h1>
+            <p class="text-slate-600 max-w-xl">Paste your resume text below and get AI-powered suggestions to improve impact, keywords, and ATS compatibility.</p>
+        </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Input Panel -->
+            <div class="lg:col-span-7">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900">Paste Your Resume</h2>
+                    </div>
+                    <textarea
+                        id="resume-input"
+                        rows="14"
+                        placeholder="Paste your full resume text here including experience, education, skills, and projects..."
+                        class="w-full p-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none resize-none text-sm text-slate-900 placeholder-slate-400 bg-slate-50/50 font-mono text-sm"
+                    ></textarea>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span id="resume-char-count" class="text-xs text-slate-500">0 characters</span>
+                        <button id="analyze-btn" class="bg-purple-600 text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-purple-700 transition shadow-lg shadow-purple-200 disabled:opacity-50 disabled:cursor-not-allowed" onclick="analyzeResume()" disabled>
+                            Analyze Resume
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Tips for a Strong Resume</h3>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-green-500 mt-1"></i><span>Use strong action verbs: Built, Led, Increased, Reduced, Delivered.</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-green-500 mt-1"></i><span>Quantify achievements with numbers, percentages, or dollar amounts.</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-green-500 mt-1"></i><span>Tailor keywords to match each job description for ATS compatibility.</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-green-500 mt-1"></i><span>Keep it to one page unless you have 10+ years of experience.</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-green-500 mt-1"></i><span>Include links to LinkedIn, GitHub, or your portfolio.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sticky top-24">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-sm font-bold">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900">Analysis Results</h2>
+                    </div>
+                    <div id="results-container" class="hidden space-y-6">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-semibold text-slate-900">Overall Score</span>
+                                <span id="score-display" class="text-2xl font-bold text-indigo-600">--</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                <div id="score-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider text-slate-400 mb-2">Strengths</h4>
+                            <div id="strengths-list" class="space-y-2">
+                                <!-- populated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider text-slate-400 mb-2">Areas to Improve</h4>
+                            <div id="improvements-list" class="space-y-2">
+                                <!-- populated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-4 border-t border-slate-100">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider text-slate-400 mb-2">Keyword Suggestions</h4>
+                            <div id="keywords-list" class="flex flex-wrap gap-2">
+                                <!-- populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="empty-state" class="text-center py-10">
+                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                            <i class="fas fa-file-signature text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">No analysis yet</h3>
+                        <p class="text-slate-500 text-sm">Paste your resume and click Analyze to see your score and personalized feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const resumeInput = document.getElementById('resume-input');
+        const charCount = document.getElementById('resume-char-count');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resultsContainer = document.getElementById('results-container');
+        const emptyState = document.getElementById('empty-state');
+
+        resumeInput.addEventListener('input', () => {
+            charCount.textContent = resumeInput.value.length + ' characters';
+            analyzeBtn.disabled = resumeInput.value.trim().length < 50;
+        });
+
+        function analyzeResume() {
+            const text = resumeInput.value.trim();
+            if (text.length < 50) return;
+
+            const t = text.toLowerCase();
+            let score = 60;
+            const strengths = [];
+            const improvements = [];
+            const keywords = [];
+
+            // Length check
+            if (text.length > 400) score += 10;
+            else improvements.push('Add more detail to your experience and achievements.');
+
+            // Action verbs
+            const verbs = ['built','led','created','developed','managed','increased','reduced','delivered','designed','implemented'];
+            const foundVerbs = verbs.filter(v => t.includes(v));
+            if (foundVerbs.length >= 3) {
+                score += 10;
+                strengths.push(`Strong action verbs used: ${foundVerbs.slice(0,3).join(', ')}.`);
+            } else {
+                improvements.push('Use more action verbs like "Built," "Led," "Increased," or "Delivered."');
+            }
+
+            // Quantifiable results
+            if (/\d+%|\$\d+|\d+x|\d+ users|\d+ customers/.test(t)) {
+                score += 10;
+                strengths.push('Good use of quantifiable metrics and numbers.');
+            } else {
+                improvements.push('Add quantifiable results (e.g., percentages, dollar amounts, user counts).');
+            }
+
+            // Contact info
+            if (t.includes('linkedin') || t.includes('github') || t.includes('@')) {
+                score += 5;
+                strengths.push('Contact/portfolio links detected.');
+            } else {
+                improvements.push('Add LinkedIn, GitHub, or portfolio links.');
+            }
+
+            // Education
+            if (t.includes('university') || t.includes('college') || t.includes('degree') || t.includes('bachelor')) {
+                score += 5;
+                strengths.push('Education section present.');
+            } else {
+                improvements.push('Include your education background.');
+            }
+
+            // Skills section
+            if (t.includes('skills') || t.includes('technologies') || t.includes('tools')) {
+                score += 5;
+                strengths.push('Skills section detected.');
+            } else {
+                improvements.push('Add a dedicated skills/technologies section.');
+            }
+
+            score = Math.min(score, 95);
+
+            // Keyword suggestions based on common tech terms
+            const techTerms = ['javascript','python','react','sql','aws','docker','git','node.js','typescript','aws','azure','kubernetes','ui','ux','figma','agile','scrum'];
+            techTerms.forEach(term => {
+                if (!t.includes(term)) keywords.push(term);
+            });
+
+            // Render results
+            document.getElementById('score-display').textContent = score + '/100';
+            document.getElementById('score-bar').style.width = score + '%';
+
+            const strengthsEl = document.getElementById('strengths-list');
+            strengthsEl.innerHTML = strengths.map(s => `<div class="flex items-start gap-2 text-sm text-slate-600"><span class="text-green-500 mt-1">✓</span><span>${s}</span></div>`).join('') || '<div class="text-sm text-slate-500 italic">None detected yet.</div>';
+
+            const improvementsEl = document.getElementById('improvements-list');
+            improvementsEl.innerHTML = improvements.map(i => `<div class="flex items-start gap-2 text-sm text-slate-600"><span class="text-orange-500 mt-1">!</span><span>${i}</span></div>`).join('') || '<div class="text-sm text-slate-500 italic">Looks great!</div>';
+
+            const keywordsEl = document.getElementById('keywords-list');
+            keywordsEl.innerHTML = keywords.slice(0, 8).map(k => `<span class="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs rounded-full border border-indigo-100">${k}</span>`).join('');
+
+            emptyState.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>

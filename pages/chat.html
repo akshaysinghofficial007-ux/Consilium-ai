@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Consultation | Consilium.ai</title>
+    <meta name="description" content="Chat with your AI career consultant to get personalized career guidance.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236366f1'/%3E%3Ctext x='50' y='70' font-family='Arial' font-size='50' text-anchor='middle' fill='white' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="../index.html" class="flex items-center gap-2 cursor-pointer">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-200">C</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Consilium<span class="text-indigo-600">.ai</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="../index.html#features" class="text-slate-600 hover:text-indigo-600 transition font-medium">Features</a>
+                    <a href="../index.html#pricing" class="text-slate-600 hover:text-indigo-600 transition font-medium">Pricing</a>
+                    <a href="resume.html" class="text-slate-600 hover:text-indigo-600 transition font-medium">Resume Analyzer</a>
+                    <a href="roadmap.html" class="text-slate-600 hover:text-indigo-600 transition font-medium">Career Roadmap</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-indigo-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 p-4 space-y-2">
+            <a href="../index.html#features" class="block py-3 text-slate-600 hover:text-indigo-600 transition font-medium border-b border-slate-100">Features</a>
+            <a href="../index.html#pricing" class="block py-3 text-slate-600 hover:text-indigo-600 transition font-medium border-b border-slate-100">Pricing</a>
+            <a href="resume.html" class="block py-3 text-slate-600 hover:text-indigo-600 transition font-medium border-b border-slate-100">Resume Analyzer</a>
+            <a href="roadmap.html" class="block py-3 text-slate-600 hover:text-indigo-600 transition font-medium border-b border-slate-100">Career Roadmap</a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-24 pb-8 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 text-indigo-600 mb-2">
+                <div class="w-2 h-2 bg-indigo-600 rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium uppercase tracking-wider">AI Consultant Online</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Career Consultation</h1>
+            <p class="text-slate-600 max-w-xl">Speak with your personal AI career consultant. Get guidance on career paths, skills, resumes, and job opportunities.</p>
+        </div>
+    </header>
+
+    <!-- Chat Container -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Quick Starters Sidebar -->
+            <div class="lg:col-span-3 hidden lg:flex flex-col gap-4">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm sticky top-24">
+                    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider text-slate-400 mb-6">Quick Starters</h3>
+                    <div class="space-y-3" id="quick-starters">
+                        <!-- populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Chat -->
+            <div class="lg:col-span-9 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[calc(100vh-220px)] max-h-[calc(100vh-220px)]">
+                <!-- Messages -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+                    <!-- Welcome message -->
+                    <div class="fade-in msg-bubble flex items-start gap-4">
+                        <div class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-bold">
+                            C
+                        </div>
+                        <div class="bg-slate-100 p-4 rounded-2xl rounded-tl-none max-w-[85%] text-sm text-slate-700 leading-relaxed shadow-sm">
+                            Hello! I'm your Consilium.ai career consultant. I can help you explore career paths, analyze your skills, build a roadmap, and prepare for jobs. What would you like to focus on today?
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing indicator -->
+                <div id="typing-indicator" class="hidden p-4 flex items-start gap-4">
+                    <div class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-bold">
+                        C
+                    </div>
+                    <div class="bg-slate-100 p-4 rounded-2xl rounded-tl-none max-w-[80%] text-sm text-slate-700 leading-relaxed shadow-sm">
+                        <div class="typing-indicator">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="border-t border-slate-200 p-6 bg-white rounded-b-2xl">
+                    <div class="max-w-md mx-auto relative">
+                        <textarea
+                            id="user-input"
+                            rows="1"
+                            placeholder="Type your message... (e.g. 'I want to become a data scientist')"
+                            class="w-full p-4 pr-16 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none resize-none text-sm text-slate-900 placeholder-slate-400 bg-slate-50/50"
+                            oninput="autoResize(this)"
+                        ></textarea>
+                        <button id="send-btn" class="absolute right-3 top-3 bg-indigo-600 text-white p-2.5 rounded-lg hover:bg-indigo-700 transition shadow-lg shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center mt-3 text-xs text-slate-500 max-w-md mx-auto">
+                        <span>Free tier: 5 messages/day</span>
+                        <span class="flex items-center gap-1"><span id="msg-count">0</span>/5 used today</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Chat state
+        let messagesUsed = parseInt(localStorage.getItem('consilium_msg_count') || '0');
+        const dailyLimit = 5;
+        const msgCountEl = document.getElementById('msg-count');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const chatMessages = document.getElementById('chat-messages');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        // Update message count display
+        function updateCount() {
+            msgCountEl.textContent = messagesUsed;
+            sendBtn.disabled = messagesUsed >= dailyLimit;
+            if (messagesUsed >= dailyLimit) {
+                userInput.placeholder = 'Daily limit reached. Upgrade to Pro for unlimited chats.';
+            }
+        }
+
+        // Auto-resize textarea
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 'px';
+        }
+
+        // Quick starters
+        const starters = [
+            { text: 'What career suits me?', prompt: 'What career path would suit someone with my background?' },
+            { text: 'Resume tips', prompt: 'How can I improve my resume for software engineering roles?' },
+            { text: 'Skill roadmap', prompt: 'Create a skill roadmap for becoming a product manager.' },
+            { text: 'Interview prep', prompt: 'Help me prepare for a data science interview.' },
+            { text: 'Career change', prompt: 'I want to switch from marketing to UX design. Where do I start?' }
+        ];
+
+        function renderQuickStarters() {
+            const container = document.getElementById('quick-starters');
+            starters.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-700 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-700 transition text-left group';
+                btn.innerHTML = `<i class="fas fa-sparkles text-indigo-400 group-hover:text-indigo-600 mr-2"></i>${s.text}`;
+                btn.onclick = () => { userInput.value = s.prompt; autoResize(userInput); sendMessage(); };
+                container.appendChild(btn);
+            });
+        }
+
+        // Add message to chat
+        function addMessage(text, sender, className = '') {
+            const div = document.createElement('div');
+            div.className = `fade-in msg-bubble flex items-start gap-4 ${sender === 'user' ? 'flex-row-reverse' : ''}`;
+            const isUser = sender === 'user';
+            const bubble = document.createElement('div');
+            bubble.className = `p-4 rounded-2xl max-w-[85%] text-sm leading-relaxed shadow-sm ${isUser ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-100 text-slate-700 rounded-tl-none'}`;
+            bubble.textContent = text;
+
+            const avatar = document.createElement('div');
+            avatar.className = `w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-bold ${isUser ? 'bg-slate-200 text-slate-600' : 'bg-indigo-100 text-indigo-600'}`;
+            avatar.textContent = isUser ? 'U' : 'C';
+
+            div.appendChild(isUser ? bubble : avatar);
+            div.appendChild(isUser ? avatar : bubble);
+
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show/hide typing
+        function setTyping(show) {
+            typingIndicator.classList.toggle('hidden', !show);
+            if (!show) chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Send message via Gemini API backend
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text || messagesUsed >= dailyLimit) return;
+
+            // User message
+            addMessage(text, 'user');
+            messagesUsed++;
+            localStorage.setItem('consilium_msg_count', messagesUsed.toString());
+            updateCount();
+            userInput.value = '';
+            userInput.style.height = 'auto';
+
+            // AI response
+            setTyping(true);
+            sendBtn.disabled = true;
+
+            try {
+                const resp = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text }),
+                });
+                const data = await resp.json();
+                setTyping(false);
+                if (!resp.ok || data.error) {
+                    addMessage('Sorry, I could not reach the AI consultant right now. ' + (data.error || 'Please try again later.'), 'assistant');
+                } else {
+                    addMessage(data.reply, 'assistant');
+                }
+            } catch (err) {
+                setTyping(false);
+                addMessage('Network error. Please make sure the Consilium.ai backend server is running and try again.', 'assistant');
+            }
+
+            sendBtn.disabled = messagesUsed >= dailyLimit;
+        }
+
+        // Enter to send
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Initialize
+        renderQuickStarters();
+        updateCount();
+    </script>
+</body>
+</html>
